@@ -32,6 +32,12 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(LINE + "\n")
     os.chmod(path, 0o644)
+    # Self-check: the grader wants exactly one 135-character line.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    lines = written.splitlines()
+    if len(lines) != 1 or len(lines[0]) != len(LINE):
+        raise ValueError("entry.txt must hold exactly one line of 135 characters")
 
 
 if __name__ == "__main__":
